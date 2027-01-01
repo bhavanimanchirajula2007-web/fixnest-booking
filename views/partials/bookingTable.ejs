@@ -1,0 +1,58 @@
+<% const t = `<input type="hidden" name="_csrf" value="${csrf}">`; %>
+<h2 class="h5 mt-3" id="bookings">Booking history</h2>
+<form class="d-flex gap-2 flex-wrap mb-2">
+  <input name="q" value="<%= f('q') %>" placeholder="Search bookings<%= user.role === 'admin' ? ' and users' : '' %>">
+  <select name="status">
+    <option value="">All statuses</option>
+    <% ['Pending', 'Accepted', 'Rejected', 'In Progress', 'Completed', 'Cancelled'].forEach(s => { %>
+      <option <%= f('status') === s ? 'selected' : '' %>><%= s %></option>
+    <% }) %>
+  </select>
+  <% if (user.role === 'admin') { %>
+    <select name="role">
+      <option value="">All users</option>
+      <% ['customer', 'provider'].forEach(r => { %>
+        <option <%= f('role') === r ? 'selected' : '' %>><%= r %></option>
+      <% }) %>
+    </select>
+  <% } %>
+  <button>Filter</button>
+</form>
+<div class="table-responsive">
+  <table class="table table-hover">
+    <thead>
+      <tr><th>Service</th><th>People</th><th>When and where</th><th>Status</th><th>Actions</th></tr>
+    </thead>
+    <tbody>
+      <% bookings.forEach(b => { %>
+        <tr>
+          <td>#<%= b.id %> <%= b.service_name %><br>₹<%= b.price %></td>
+          <td><%= b.customer %> (<%= b.phone %>)<br><%= b.provider %></td>
+          <td><%= b.date %> <%= b.time %><br><%= b.address %><% if (b.notes) { %><br><i><%= b.notes %></i><% } %></td>
+          <td><span class="badge <%= b.status %>"><%= b.status %></span></td>
+          <td>
+            <% (FLOW[user.role][b.status] || []).forEach(s => { %>
+              <form class="d-inline" method="post" action="/bookings/<%= b.id %>/status">
+                <%- t %>
+                <button class="btn btn-sm btn-outline-primary m-1" name="status" value="<%= s %>"><%= s %></button>
+              </form>
+            <% }) %>
+            <a class="btn btn-sm btn-outline-dark m-1" href="/bookings/<%= b.id %>">Details</a>
+            <a class="btn btn-sm btn-outline-secondary m-1" href="/bookings/<%= b.id %>/invoice">Invoice</a>
+            <% if (user.role === 'customer' && b.status === 'Completed' && !b.rating) { %>
+              <form method="post" action="/bookings/<%= b.id %>/review" class="mt-2 d-flex gap-1 flex-wrap">
+                <%- t %>
+                <input name="rating" type="number" min="1" max="5" placeholder="1-5" required>
+                <input name="comment" placeholder="Feedback">
+                <button>Save review</button>
+              </form>
+            <% } %>
+          </td>
+        </tr>
+      <% }) %>
+      <% if (!bookings.length) { %>
+        <tr><td colspan="5" class="text-center text-muted py-3">No bookings found.</td></tr>
+      <% } %>
+    </tbody>
+  </table>
+</div>

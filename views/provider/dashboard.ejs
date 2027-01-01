@@ -1,0 +1,47 @@
+<%- include('../layouts/head', { title: 'Provider Dashboard' }) %>
+<% const t = `<input type="hidden" name="_csrf" value="${csrf}">`; %>
+<div class="row g-4">
+  <%- include('../partials/sidebar') %>
+  <div class="col-lg-10">
+    <h1 class="h3">Welcome, <%= user.name %></h1>
+    <% if (approval && approval !== 'Approved') { %>
+      <div class="alert alert-warning">Account approval: <%= approval %>. Your services are hidden until approved.</div>
+    <% } %>
+    <div class="row g-2 mb-4">
+      <% for (const [k, v] of Object.entries(stats)) { %>
+        <div class="col-6 col-md-3">
+          <div class="card card-body stat h-100"><small class="text-capitalize"><%= k %></small><b class="fs-4"><%= v %></b></div>
+        </div>
+      <% } %>
+    </div>
+    <%- include('../partials/bookingTable') %>
+    <h2 class="h5 mt-4" id="services">Services</h2>
+    <% [...services, {}].forEach(s => { %>
+      <div class="d-flex gap-1 mb-2 flex-wrap">
+        <form method="post" action="/services" class="d-flex gap-1 flex-wrap">
+          <%- t %>
+          <input type="hidden" name="id" value="<%= s.id || '' %>">
+          <input name="name" placeholder="Service name" value="<%= s.name || '' %>" required>
+          <input name="description" placeholder="Description" value="<%= s.description || '' %>" required>
+          <input name="price" type="number" min="1" placeholder="Price" value="<%= s.price || '' %>" required>
+          <select name="category">
+            <% categories.forEach(c => { %>
+              <option value="<%= c.id %>" <%= c.id === s.category_id ? 'selected' : '' %>><%= c.name %></option>
+            <% }) %>
+          </select>
+          <% if (s.id) { %>
+            <label><input type="checkbox" name="available" <%= s.available ? 'checked' : '' %>> Available</label>
+          <% } %>
+          <button><%= s.id ? 'Save' : 'Add service' %></button>
+        </form>
+        <% if (s.id) { %>
+          <form method="post" action="/services/<%= s.id %>/delete">
+            <%- t %>
+            <button>Delete</button>
+          </form>
+        <% } %>
+      </div>
+    <% }) %>
+  </div>
+</div>
+<%- include('../layouts/foot') %>

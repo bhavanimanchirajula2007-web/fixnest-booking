@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: fixnest
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      # For free-tier ephemeral demos use /tmp/app.db (resets on restart/redeploy).
+      # For persistent storage on a paid plan, attach a Disk at /var/data and set DB_PATH=/var/data/app.db.
+      - key: DB_PATH
+        value: /tmp/app.db

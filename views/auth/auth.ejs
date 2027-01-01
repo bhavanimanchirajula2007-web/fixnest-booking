@@ -1,0 +1,20 @@
+<%- include('../layouts/head', { title: mode === 'login' ? 'Log in' : 'Create account' }) %>
+<form method="post" action="/<%= mode %>" class="card card-body mx-auto gap-2" style="max-width:420px">
+  <input type="hidden" name="_csrf" value="<%= csrf %>">
+  <h1 class="h3"><%= mode === 'login' ? 'Log in' : 'Create your account' %></h1>
+  <% if (mode === 'register') { %>
+    <input class="form-control" name="name" placeholder="Full name" required>
+    <input class="form-control" name="phone" placeholder="10-digit phone" required>
+    <select class="form-select" name="role">
+      <option value="customer">I need a service</option>
+      <option value="provider" <%= locals.provider ? 'selected' : '' %>>I provide services</option>
+    </select>
+  <% } %>
+  <input class="form-control" type="email" name="email" placeholder="Email" required>
+  <input class="form-control" type="password" name="password" placeholder="Password" required>
+  <button class="btn btn-primary"><%= mode === 'login' ? 'Log in' : 'Create account' %></button>
+  <% if (mode === 'register') { %>
+    <a href="/register/provider">Register as a service provider</a>
+  <% } %>
+</form>
+<%- include('../layouts/foot') %>

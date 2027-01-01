@@ -1,0 +1,7 @@
+<%- include('../layouts/head', { title: 'Not Found' }) %>
+<div class="card card-body mx-auto text-center" style="max-width:520px">
+  <h1 class="h3">404 — Page Not Found</h1>
+  <p class="mb-3"><%= typeof message !== 'undefined' ? message : 'The page or record you requested could not be found.' %></p>
+  <div><a class="btn btn-primary" href="/">Return home</a></div>
+</div>
+<%- include('../layouts/foot') %>

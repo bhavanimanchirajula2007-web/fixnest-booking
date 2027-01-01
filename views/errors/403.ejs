@@ -1,0 +1,7 @@
+<%- include('../layouts/head', { title: 'Access Denied' }) %>
+<div class="card card-body mx-auto text-center" style="max-width:520px">
+  <h1 class="h3">403 — Access Denied</h1>
+  <p class="mb-3"><%= typeof message !== 'undefined' ? message : 'You do not have permission to view this page or perform this action.' %></p>
+  <div><a class="btn btn-primary" href="/">Return home</a></div>
+</div>
+<%- include('../layouts/foot') %>

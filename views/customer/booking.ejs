@@ -1,0 +1,32 @@
+<%- include('../layouts/head', { title: 'Booking #' + b.id }) %>
+<% const t = `<input type="hidden" name="_csrf" value="${csrf}">`; %>
+<div class="card card-body mx-auto" style="max-width:720px">
+  <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+    <h1 class="h3 mb-0">Booking #<%= b.id %> — <%= b.service_name %></h1>
+    <span class="badge <%= b.status %>"><%= b.status %></span>
+  </div>
+  <table class="table">
+    <tr><th>Service</th><td><%= b.service_name %></td></tr>
+    <tr><th>Price</th><td>₹<%= b.price %></td></tr>
+    <tr><th>Customer</th><td><%= b.customer %> (<%= b.phone %>)</td></tr>
+    <tr><th>Provider</th><td><%= b.provider %> (<%= b.provider_phone %>)</td></tr>
+    <tr><th>Date and time</th><td><%= b.date %> <%= b.time %></td></tr>
+    <tr><th>Address</th><td><%= b.address %></td></tr>
+    <tr><th>Instructions</th><td><%= b.notes || '-' %></td></tr>
+    <tr><th>Payment status</th><td><%= b.payment %></td></tr>
+    <% if (b.rating) { %>
+      <tr><th>Review</th><td>★ <%= b.rating %> <%= b.review_comment ? '— ' + b.review_comment : '' %></td></tr>
+    <% } %>
+  </table>
+  <div class="d-flex gap-2 flex-wrap">
+    <% (FLOW[user.role][b.status] || []).forEach(s => { %>
+      <form class="d-inline" method="post" action="/bookings/<%= b.id %>/status">
+        <%- t %>
+        <button class="btn btn-outline-primary" name="status" value="<%= s %>"><%= s %></button>
+      </form>
+    <% }) %>
+    <a class="btn btn-primary" href="/bookings/<%= b.id %>/invoice">Invoice</a>
+    <a class="btn btn-outline-secondary" href="/dashboard">Back to dashboard</a>
+  </div>
+</div>
+<%- include('../layouts/foot') %>

@@ -1,0 +1,36 @@
+<%- include('../layouts/head', { title: 'Services' }) %>
+<section class="hero">
+  <h1>Home repairs, booked for the time you choose</h1>
+  <form class="row g-2">
+    <div class="col-md-6"><input class="form-control" name="q" value="<%= search %>" placeholder="Search services"></div>
+    <div class="col-md-4">
+      <select class="form-select" name="cat">
+        <option value="0">All categories</option>
+        <% categories.forEach(c => { %>
+          <option value="<%= c.id %>" <%= c.id === cat ? 'selected' : '' %>><%= c.name %></option>
+        <% }) %>
+      </select>
+    </div>
+    <div class="col-md-2"><button class="btn btn-primary w-100">Search</button></div>
+  </form>
+</section>
+<div class="row g-3">
+  <% services.forEach(s => { %>
+    <div class="col-md-4">
+      <div class="card h-100">
+        <div class="card-body">
+          <div class="art" aria-hidden="true">
+            <i class="bi bi-<%= ({ 'Plumbing': 'droplet', 'Electrical Work': 'lightning-charge', 'AC Repair': 'snow', 'Home Cleaning': 'stars', 'Painting': 'paint-bucket', 'Computer Repair': 'laptop' })[s.category] || 'tools' %>"></i>
+          </div>
+          <small><%= s.category %></small>
+          <h2 class="h5"><%= s.name %></h2>
+          <p><%= s.provider %> <%= s.rating ? '★ ' + s.rating : '' %></p>
+          <b>₹<%= s.price %></b>
+          <a class="btn btn-sm btn-primary float-end" href="/services/<%= s.id %>">View service</a>
+        </div>
+      </div>
+    </div>
+  <% }) %>
+</div>
+<% if (!services.length) { %><p>No services found. Try another search.</p><% } %>
+<%- include('../layouts/foot') %>

@@ -1,0 +1,15 @@
+<aside class="col-lg-2 side <%= user.role %>">
+  <b><%= user.name %></b>
+  <small class="d-block mb-2"><%= user.role %><br><%= user.email %></small>
+  <a href="#bookings">Bookings</a>
+  <% if (user.role !== 'customer') { %>
+    <a href="#services">Services</a>
+  <% } %>
+  <% if (user.role === 'admin') { %>
+    <a href="#approvals">Approvals</a>
+    <a href="#users">Users</a>
+    <a href="#categories">Categories</a>
+    <a href="#activity">Activity</a>
+  <% } %>
+  <a href="/">Browse services</a>
+</aside>

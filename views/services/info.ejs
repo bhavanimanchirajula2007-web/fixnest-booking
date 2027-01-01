@@ -1,0 +1,9 @@
+<%- include('../layouts/head', { title: page === 'about' ? 'About' : 'Contact' }) %>
+<% if (page === 'about') { %>
+  <h1>About FixNest</h1>
+  <p>FixNest connects customers with approved local providers for plumbing, electrical work, AC repair, cleaning, painting and computer repair. Choose a service, pick a time and track your booking. Payment is not collected online.</p>
+<% } else { %>
+  <h1>Contact us</h1>
+  <p>For help with a booking, email <a href="mailto:<%= email %>"><%= email || 'the site administrator' %></a> with your booking number.</p>
+<% } %>
+<%- include('../layouts/foot') %>

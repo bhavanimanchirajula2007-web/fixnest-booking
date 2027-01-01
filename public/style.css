@@ -1,0 +1,23 @@
+:root{--ink:#14213d;--brand:#5b34d6;--dark:#3f219f;--mist:#f5f4fa;--line:#e6e3f0;--sun:#ffc83d}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--mist);color:var(--ink);min-height:100vh;display:flex;flex-direction:column}
+main{flex:1}h1,h2,h3{font-weight:700;letter-spacing:-.01em}
+.navbar{background:#fff;position:sticky;top:0;z-index:5}.navbar-brand i{color:var(--brand)}
+.btn{border-radius:10px;font-weight:600}.btn-primary{--bs-btn-bg:var(--brand);--bs-btn-border-color:var(--brand);--bs-btn-hover-bg:var(--dark);--bs-btn-hover-border-color:var(--dark);--bs-btn-active-bg:var(--dark)}
+main button:not([class]),main input:not([class]),main select:not([class]){border:1px solid var(--line);border-radius:8px;padding:.4rem .7rem;background:#fff;color:var(--ink)}
+.form-control,.form-select{border-radius:10px;border-color:var(--line);padding:.65rem .9rem}
+.card{border:1px solid var(--line);border-radius:16px}
+.row>.col-md-4>.card{transition:transform .2s,box-shadow .2s}.row>.col-md-4>.card:hover{transform:translateY(-3px);box-shadow:0 12px 28px #14213d1a}
+.hero{background:var(--ink);color:#fff;border-radius:24px;padding:clamp(1.5rem,6vw,4.5rem);margin-bottom:2rem}
+.hero h1{font-size:clamp(2rem,5vw,3.4rem);max-width:17ch;margin-bottom:1.5rem}
+.art{font-size:3rem;text-align:center;color:var(--brand);background:#eeeafd;border-radius:12px;padding:1rem;margin-bottom:1rem}
+.side{padding:1.25rem;border-radius:16px;background:var(--ink);color:#fff;align-self:start;overflow-wrap:anywhere}
+.side.provider{background:#0b5d57}.side.customer{background:var(--dark)}
+.side a{display:block;color:#fff;text-decoration:none;padding:.55rem .6rem;border-radius:8px}.side a:hover,.side a:focus{background:#ffffff26}
+@media(min-width:992px){.side{position:sticky;top:80px}}
+@media(max-width:991px){.side a{display:inline-block}}
+.stat{border-top:4px solid var(--brand)}
+.table-responsive{background:#fff;border:1px solid var(--line);border-radius:16px;padding:.5rem}.table{vertical-align:middle;min-width:700px;margin:0}
+.badge{padding:.5em .8em;border-radius:99px}.Pending{background:var(--sun);color:var(--ink)}.Accepted,.In{background:#2563eb}.Completed{background:#15803d}.Rejected,.Cancelled{background:#b91c1c}
+footer{background:var(--ink);color:#d9d6ea;margin-top:3rem}footer a{color:#fff;display:block;text-decoration:none}
+@media print{body{background:#fff}footer{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}

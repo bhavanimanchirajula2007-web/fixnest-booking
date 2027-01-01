@@ -1,0 +1,11 @@
+<%- include('../layouts/head', { title: 'Invoice #' + b.id }) %>
+<div class="card card-body">
+  <h1 class="h3">FixNest <i class="bi bi-tools"></i> invoice INV-<%= String(b.id).padStart(5, '0') %></h1>
+  <table class="table">
+    <% [['Booking ID', b.id], ['Customer', b.customer + ', ' + b.phone], ['Provider', b.provider + ', ' + b.provider_phone], ['Service', b.service_name], ['Date and time', b.date + ' ' + b.time], ['Address', b.address], ['Booking status', b.status], ['Payment status', b.payment], ['Service charge', '₹' + b.price], ['Total', '₹' + b.price]].forEach(([k, v]) => { %>
+      <tr><th><%= k %></th><td><%= v %></td></tr>
+    <% }) %>
+  </table>
+  <button class="btn btn-primary d-print-none" onclick="print()">Print invoice</button>
+</div>
+<%- include('../layouts/foot') %>

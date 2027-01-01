@@ -1,0 +1,141 @@
+<%- include('../layouts/head', { title: 'Admin Dashboard' }) %>
+<% const t = `<input type="hidden" name="_csrf" value="${csrf}">`; %>
+<div class="row g-4">
+  <%- include('../partials/sidebar') %>
+  <div class="col-lg-10">
+    <h1 class="h3">Welcome, <%= user.name %></h1>
+    <div class="row g-2 mb-4">
+      <% for (const [k, v] of Object.entries(stats)) { %>
+        <div class="col-6 col-md-3">
+          <div class="card card-body stat h-100"><small class="text-capitalize"><%= k %></small><b class="fs-4"><%= v %></b></div>
+        </div>
+      <% } %>
+    </div>
+
+    <div class="row g-3 mb-4">
+      <div class="col-lg-6" id="approvals">
+        <div class="card card-body h-100">
+          <h2 class="h5">Provider approval requests</h2>
+          <% if (pendingProviders.length) { %>
+            <% pendingProviders.forEach(p => { %>
+              <div class="d-flex justify-content-between align-items-center border-bottom py-2 gap-2 flex-wrap">
+                <div>
+                  <b><%= p.name %></b><br>
+                  <small class="text-muted"><%= p.email %> · <%= p.phone %></small>
+                </div>
+                <form method="post" action="/admin/users/<%= p.id %>" class="d-flex gap-1">
+                  <%- t %>
+                  <button class="btn btn-sm btn-primary" name="action" value="Approved">Approve</button>
+                  <button class="btn btn-sm btn-outline-danger" name="action" value="Rejected">Reject</button>
+                </form>
+              </div>
+            <% }) %>
+          <% } else { %>
+            <p class="text-muted mb-0">No pending provider approvals.</p>
+          <% } %>
+        </div>
+      </div>
+
+      <div class="col-lg-6" id="activity">
+        <div class="card card-body h-100">
+          <h2 class="h5">Recent activity</h2>
+          <% if (activity.length) { %>
+            <ul class="list-unstyled mb-0">
+              <% activity.forEach(a => { %>
+                <li class="border-bottom py-2">
+                  <span class="badge bg-secondary me-1"><%= a.type %></span>
+                  <span><%= a.detail %></span>
+                  <small class="d-block text-muted"><%= a.at %></small>
+                </li>
+              <% }) %>
+            </ul>
+          <% } else { %>
+            <p class="text-muted mb-0">No recent activity yet.</p>
+          <% } %>
+        </div>
+      </div>
+    </div>
+
+    <%- include('../partials/bookingTable') %>
+
+    <h2 class="h5 mt-4" id="services">Services</h2>
+    <div class="table-responsive">
+      <table class="table table-hover">
+        <thead>
+          <tr><th>ID</th><th>Service</th><th>Category</th><th>Provider</th><th>Price</th><th>Status</th><th>Actions</th></tr>
+        </thead>
+        <tbody>
+          <% services.forEach(s => { %>
+            <tr>
+              <td>#<%= s.id %></td>
+              <td><%= s.name %></td>
+              <td><%= s.category %></td>
+              <td><%= s.provider %></td>
+              <td>₹<%= s.price %></td>
+              <td><span class="badge <%= s.available ? 'Completed' : 'Rejected' %>"><%= s.available ? 'listed' : 'removed' %></span></td>
+              <td>
+                <% if (s.available) { %>
+                  <form method="post" action="/services/<%= s.id %>/delete" class="d-inline">
+                    <%- t %>
+                    <button class="btn btn-sm btn-outline-danger">Delete</button>
+                  </form>
+                <% } %>
+              </td>
+            </tr>
+          <% }) %>
+          <% if (!services.length) { %>
+            <tr><td colspan="7" class="text-center text-muted py-3">No services found.</td></tr>
+          <% } %>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 class="h5 mt-4" id="users">Users</h2>
+    <% const filteredUsers = users.filter(x => (!f('role') || x.role === f('role')) && has(x, ['name', 'email'])); %>
+    <div class="table-responsive">
+      <table class="table table-hover">
+        <thead>
+          <tr><th>ID</th><th>Name</th><th>Email</th><th>Phone</th><th>Role</th><th>Approval</th><th>Account</th><th>Actions</th></tr>
+        </thead>
+        <tbody>
+          <% filteredUsers.forEach(x => { %>
+            <tr>
+              <td>#<%= x.id %></td>
+              <td><%= x.name %></td>
+              <td><%= x.email %></td>
+              <td><%= x.phone %></td>
+              <td class="text-capitalize"><%= x.role %></td>
+              <td><%= x.status || '-' %></td>
+              <td><span class="badge <%= x.active ? 'Completed' : 'Rejected' %>"><%= x.active ? 'active' : 'inactive' %></span></td>
+              <td>
+                <form method="post" action="/admin/users/<%= x.id %>" class="d-flex gap-1 flex-wrap">
+                  <%- t %>
+                  <% if (x.role === 'provider') { %>
+                    <button class="btn btn-sm btn-outline-primary" name="action" value="Approved">Approve</button>
+                    <button class="btn btn-sm btn-outline-warning" name="action" value="Rejected">Reject</button>
+                  <% } %>
+                  <button class="btn btn-sm btn-outline-dark" name="action" value="toggle"><%= x.active ? 'Deactivate' : 'Activate' %></button>
+                </form>
+              </td>
+            </tr>
+          <% }) %>
+          <% if (!filteredUsers.length) { %>
+            <tr><td colspan="8" class="text-center text-muted py-3">No users found.</td></tr>
+          <% } %>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 class="h5 mt-4" id="categories">Categories</h2>
+    <% [...categories, {}].forEach(c => { %>
+      <form method="post" action="/admin/categories" class="d-flex gap-2 mb-2 flex-wrap">
+        <%- t %>
+        <input type="hidden" name="id" value="<%= c.id || '' %>">
+        <input name="name" value="<%= c.name || '' %>" placeholder="New category">
+        <button><%= c.id ? 'Rename' : 'Add' %></button>
+        <% if (c.id) { %><button name="action" value="delete">Delete</button><% } %>
+      </form>
+    <% }) %>
+  </div>
+</div>
+<%- include('../layouts/foot') %>

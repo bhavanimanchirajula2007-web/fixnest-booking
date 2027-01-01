@@ -1,0 +1,2 @@
+{"name":"online-service-booking","version":"1.0.0","main":"app.js","scripts":{"start":"node app.js","seed:demo":"node scripts/seedDemo.js","test":"node --test tests/app.test.js"},"engines":{"node":"22.x"},
+"dependencies":{"bcryptjs":"^2.4.3","better-sqlite3":"^12.4.1","ejs":"^3.1.10","express":"^4.21.2","express-session":"^1.18.1"}}

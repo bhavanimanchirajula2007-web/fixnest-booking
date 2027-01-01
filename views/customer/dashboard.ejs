@@ -1,0 +1,27 @@
+<%- include('../layouts/head', { title: 'Customer Dashboard' }) %>
+<div class="row g-4">
+  <%- include('../partials/sidebar') %>
+  <div class="col-lg-10">
+    <h1 class="h3">Welcome, <%= user.name %></h1>
+    <div class="row g-2 mb-4">
+      <% for (const [k, v] of Object.entries(stats)) { %>
+        <div class="col-6 col-md-3">
+          <div class="card card-body stat h-100"><small class="text-capitalize"><%= k %></small><b class="fs-4"><%= v %></b></div>
+        </div>
+      <% } %>
+    </div>
+    <h2 class="h5">Service categories</h2>
+    <p>
+      <% categories.forEach(c => { %>
+        <a class="btn btn-outline-primary btn-sm m-1" href="/?cat=<%= c.id %>"><%= c.name %></a>
+      <% }) %>
+    </p>
+    <h2 class="h5">Recently booked</h2>
+    <% recent.forEach(b => { %>
+      <a class="d-block" href="/services/<%= b.service_id %>"><%= b.service_name %></a>
+    <% }) %>
+    <% if (!recent.length) { %><p>Nothing yet. Pick a category to book.</p><% } %>
+    <%- include('../partials/bookingTable') %>
+  </div>
+</div>
+<%- include('../layouts/foot') %>

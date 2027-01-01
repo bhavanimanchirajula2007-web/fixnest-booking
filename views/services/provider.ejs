@@ -1,0 +1,10 @@
+<%- include('../layouts/head', { title: p.name }) %>
+<h1><%= p.name %></h1>
+<p><%= avg ? '★ ' + avg + ' average rating' : 'No ratings yet' %></p>
+<h2 class="h5">Services</h2>
+<% services.forEach(s => { %>
+  <a class="d-block" href="/services/<%= s.id %>"><%= s.name %>, ₹<%= s.price %></a>
+<% }) %>
+<h2 class="h5 mt-3">Reviews</h2>
+<% reviews.forEach(r => { %><p>★ <%= r.rating %> <%= r.comment %></p><% }) %>
+<%- include('../layouts/foot') %>

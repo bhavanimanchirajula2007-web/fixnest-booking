@@ -1,0 +1,18 @@
+<%- include('../layouts/head', { title: 'Profile' }) %>
+<div class="mx-auto" style="max-width:420px">
+  <h1 class="h3">Your profile</h1>
+  <p><%= user.email %> (<%= user.role %>)</p>
+  <form method="post" action="/profile" class="card card-body gap-2 mb-3">
+    <input type="hidden" name="_csrf" value="<%= csrf %>">
+    <label>Name<input class="form-control" name="name" value="<%= user.name %>" required></label>
+    <label>Phone<input class="form-control" name="phone" value="<%= user.phone %>" required></label>
+    <button class="btn btn-primary">Save profile</button>
+  </form>
+  <form method="post" action="/password" class="card card-body gap-2">
+    <input type="hidden" name="_csrf" value="<%= csrf %>">
+    <input class="form-control" type="password" name="current" placeholder="Current password" required>
+    <input class="form-control" type="password" name="password" placeholder="New password" required>
+    <button class="btn btn-primary">Change password</button>
+  </form>
+</div>
+<%- include('../layouts/foot') %>
